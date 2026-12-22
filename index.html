@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Passeio virtual · Renan &amp; Ingrid</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Projeto de interiores por Lorena Martins. Ande pela casa em 360°, veja as plantas e os acabamentos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Renan &amp; Ingrid · Passeio virtual">
+<meta property="og:description" content="Projeto de interiores por Lorena Martins. Ande pela casa em 360°, veja as plantas e os acabamentos.">
+<meta property="og:url" content="https://caliquebrito.github.io/RENAN-INGRID/">
+<meta property="og:image" content="https://caliquebrito.github.io/RENAN-INGRID/capa.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f0e16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235a1f2b'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' text-anchor='middle' fill='%23d9bd85'%3EL%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-tela="inicio">
+
+<svg hidden>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></symbol>
+  <symbol id="i-grade" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+  <symbol id="i-ant" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-prox" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-ponto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8.2"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-planta" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 13h7M11 9v11M15 4v6h5"/></symbol>
+  <symbol id="i-foto" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.500z"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-tela" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-ajuda" viewBox="0 0 24 24"><path d="M9 9.200a3 3 0 1 1 4.200 2.750c-.9.450-1.200 1-1.200 2M12 17.500h.01"/></symbol>
+  <symbol id="i-360" viewBox="0 0 24 24"><path d="M4 12c0-2 3.600-3.500 8-3.500s8 1.500 8 3.500-3.600 3.500-8 3.500M12 15.500l2.500-2.200M12 15.500l2.500 2.200"/></symbol>
+  <symbol id="i-gira" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></symbol>
+</svg>
+
+<canvas id="vista" tabindex="0" aria-label="Vista em 360 graus. Arraste ou use as setas do teclado para olhar em volta."></canvas>
+<div id="sombra"></div>
+<div id="marcas"></div>
+<div id="carga" hidden role="status" aria-label="Carregando o ambiente"></div>
+
+<header id="topo">
+  <a href="#inicio" class="marca">Lorena Martins</a>
+  <nav aria-label="Partes do projeto">
+    <a href="#hall" data-nav="tour">Tour 360°</a><a href="#plantas" data-nav="plantas">Plantas</a><a href="#memorial" data-nav="memorial">Memorial</a><a href="#imagens" data-nav="imagens">Imagens</a>
+  </nav>
+  <div class="dupla">
+    <button id="ajuda" class="ic" data-dica="Como usar"><svg><use href="#i-ajuda"/></svg></button>
+    <button id="tela" class="ic" data-dica="Tela cheia"><svg><use href="#i-tela"/></svg></button>
+  </div>
+</header>
+
+<main id="inicio" class="tela">
+  <h1>Renan &amp; Ingrid</h1>
+  <p>O projeto de interiores da casa de vocês, para conhecer por dentro antes da obra.</p>
+  <div class="acoes">
+    <a href="#hall" class="bt cheio"><svg><use href="#i-360"/></svg>Entrar na casa</a>
+    <a href="#plantas" class="bt"><svg><use href="#i-planta"/></svg>Plantas</a>
+    <a href="#memorial" class="bt"><svg><use href="#i-lista"/></svg>Memorial</a>
+    <a href="#imagens" class="bt"><svg><use href="#i-foto"/></svg>Imagens</a>
+  </div>
+  <button id="cena" aria-label="Entrar neste ambiente"></button>
+</main>
+
+<section id="tour" class="tela" aria-label="Tour 360°">
+  <div id="onde" aria-live="polite"><h2></h2><p></p></div>
+  <div class="barra">
+    <button id="b-amb" class="bt" aria-expanded="false"><svg><use href="#i-grade"/></svg>Ambientes</button>
+    <button id="antes" class="ic" data-dica="Anterior"><svg><use href="#i-ant"/></svg></button>
+    <button id="depois" class="ic" data-dica="Próximo"><svg><use href="#i-prox"/></svg></button>
+    <span id="conta"></span>
+  </div>
+  <div class="barra dir">
+    <button id="b-pontos" class="ic" aria-pressed="true" data-dica="Pontos de acabamento"><svg><use href="#i-ponto"/></svg></button>
+    <button id="b-planta" class="ic" aria-pressed="true" data-dica="Miniplanta"><svg><use href="#i-planta"/></svg></button>
+    <button id="b-fotos" class="ic" data-dica="Imagens do ambiente"><svg><use href="#i-foto"/></svg></button>
+    <button id="b-guiado" class="ic" aria-pressed="false" data-dica="Passeio guiado"><svg><use href="#i-play"/></svg></button>
+    <button id="b-mem" class="bt" aria-expanded="false"><svg><use href="#i-lista"/></svg>Memorial</button>
+  </div>
+  <a id="mini" href="#plantas" aria-label="Abrir as plantas"><img alt=""><i id="radar"></i></a>
+  <div id="gaveta" hidden><div class="abas"></div><div class="trilho"></div></div>
+</section>
+
+<article id="ficha" hidden>
+  <img alt=""><div><h3></h3><p></p><button class="lk"></button></div>
+  <button class="ic claro fechar" aria-label="Fechar"><svg><use href="#i-x"/></svg></button>
+</article>
+
+<aside id="lateral" hidden aria-label="Memorial do ambiente">
+  <div class="cab"><h2></h2><button class="ic claro fechar" aria-label="Fechar"><svg><use href="#i-x"/></svg></button></div>
+  <div class="corpo"></div>
+</aside>
+
+<section id="plantas" class="tela papel" aria-label="Plantas humanizadas">
+  <div class="menu"></div>
+  <div class="palco"><div class="folha"><img alt=""><div class="lugares"></div></div></div>
+  <a id="previa" hidden><img alt=""><span></span></a>
+  <p class="instr"></p>
+</section>
+
+<section id="memorial" class="tela papel" aria-label="Memorial de acabamentos">
+  <div class="menu"></div>
+  <div class="quadro"></div>
+</section>
+
+<section id="imagens" class="tela" aria-label="Imagens do projeto">
+  <div class="trilho" tabindex="0"></div>
+  <div class="pe"><div class="leg"><h2></h2><p></p></div>
+    <button class="ic ant" data-dica="Anterior"><svg><use href="#i-ant"/></svg></button><button class="ic prox" data-dica="Próxima"><svg><use href="#i-prox"/></svg></button>
+    <a class="bt ver"><svg><use href="#i-360"/></svg>Ver em 360°</a></div>
+</section>
+
+<div id="guia" hidden role="dialog" aria-label="Como usar o passeio">
+  <div class="itens">
+    <p><svg><use href="#i-gira"/></svg><span>Arraste para olhar em volta</span></p>
+    <p><i class="s"><svg><use href="#i-seta"/></svg></i><span>Toque na seta para andar</span></p>
+    <p><i class="d"></i><span>Toque no ponto para ver o acabamento</span></p>
+  </div>
+  <button class="bt cheio">Começar</button>
+</div>
+
+<p id="aviso" role="status" hidden></p>
+<script src="dados.js"></script>
+<script src="memorial.js"></script>
+<script src="motor.js"></script>
+<script src="passeio.js"></script>
+</body>
+</html>
